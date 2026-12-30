@@ -1,0 +1,17 @@
+# GitHub Pages: giữ các file nội bộ trong repo nhưng không đưa lên web.
+exclude:
+  - admin
+  - scripts
+  - design-system
+  - design-demo.html
+  - generate-sitemap.js
+  - generate_games.py
+  - update_game_pages.py
+  - update_games.py
+  - skills-lock.json
+  - README.md
+  - HUONG-DAN-THEM-GAME.md
+  - SEO-OFFPAGE-CHECKLIST.md
+  - SEO-OFFPAGE-PROFILE-KIT.md
+  - SEO-SOCIAL-POSTS.md
+  - game/template.html

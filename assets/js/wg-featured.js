@@ -2,13 +2,13 @@
  * Featured games — pin games on homepage rails & site-wide picks.
  * Edit in admin panel (python3 scripts/admin-server.py) or here.
  * MM_HIDDEN = broken / unpublished games — excluded from rails, catalog, grids.
+ * MM_FEATURED_SIZE: wide=2× (2 cols), xl=4× (2×2).
  */
-window.MM_CONFIG_VERSION = '20260725150000';
+window.MM_CONFIG_VERSION = '20261230040027';
 window.MM_HIDDEN = [
     'gamepush-colored-microbes-rows',
     'gamepush-double-fist',
     'gamepush-exploding-zombie-boxes',
-    // Deleted Brillient clones (pages/assets removed — scrub rails + localStorage)
     'brillientgames-com-evony',
     'brillientgames-com-connect-the-bulb-glow',
     'brillientgames-com-crunch-lock',
@@ -53,6 +53,36 @@ window.MM_HIDDEN = [
     'pokemon-sapphire',
     'strykon',
     'pokemon-white',
+    '1010-color-match',
+    '1010-deluxe',
+    'arcane-archer',
+    'blumgi-slime',
+    'chicken-merge',
+    'crazy-cars',
+    'crossy-road',
+    'dead-again',
+    'dino-bros',
+    'g-switch-3',
+    'g-switch-4',
+    'gamepush-theo-morinis-magical-resort',
+    'gobdun',
+    'heads-arena-soccer-all-stars',
+    'hide-and-smash',
+    'hop-pop-it',
+    'infinite-soccer',
+    'iron-snout',
+    'moving-truck',
+    'mutazone',
+    'park-out',
+    'raft-wars',
+    'roper',
+    'rusher-crusher',
+    'scary-maze',
+    'snow-rider-3d',
+    'stick-merge',
+    'swingo',
+    'tunnel-rush-2',
+    'word-slide',
 ];
 window.MM_FEATURED = {
   trending: [
@@ -108,10 +138,6 @@ window.MM_FEATURED = {
   ],
 };
 
-/** Featured rail heroes — tile size on homepage grids.
- *  wide = 2× (span 2 cols), xl = 4× (span 2 cols × 2 rows).
- *  Edit in admin (Size dropdown) or here.
- */
 window.MM_FEATURED_SIZE = {
   trending: {
     'freezenova-2-player-crazy-racer': 'xl',

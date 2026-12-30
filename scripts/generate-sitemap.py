@@ -7,6 +7,8 @@ from datetime import date
 from pathlib import Path
 from xml.sax.saxutils import escape
 
+from home_grids import parse_hidden_ids
+
 ROOT = Path(__file__).resolve().parents[1]
 BASE = "https://monkeymart.one"
 TODAY = date.today().isoformat()
@@ -17,58 +19,14 @@ EXCLUDE_PARTS = {
     "indexbackup.html",
     "example-game.html",
     "lesson-15.html",
+    "a.html",
+    "design-demo.html",
+    "template.html",
+    "play-more.html",
 }
 EXCLUDE_DIRS = {"tools", "assets", "scripts", "community", "admin"}
-# Broken / unpublished — keep in sync with window.MM_HIDDEN in wg-featured.js
-HIDDEN_GAME_SLUGS = {
-    "gamepush-colored-microbes-rows",
-    "gamepush-double-fist",
-    "gamepush-exploding-zombie-boxes",
-    "brillientgames-com-evony",
-    "brillientgames-com-connect-the-bulb-glow",
-    "brillientgames-com-crunch-lock",
-    "brillientgames-com-merge-the-numbers",
-    "brillientgames-com-parking-master-3d",
-    "brillientgames-com-pizza-maker-cooking-game",
-    "brillientgames-com-sort-match-3d",
-    "russian-fishing-at-sea",
-    "riddle-school-2",
-    "super-mario-kart",
-    "star-fox-64",
-    "super-smash-flash-2",
-    "pokemon-black",
-    "super-mario-world",
-    "pokemon-fire-red",
-    "poker",
-    "super-mario-bros",
-    "super-smash-flash",
-    "riddle-school-5",
-    "sonic-advance",
-    "papas-pancakeria",
-    "sonic-advance-2",
-    "riddle-school-3",
-    "papas-pizzeria",
-    "sonic-advance-3",
-    "riddle-school",
-    "unblock-puzzle",
-    "pokemon-ruby",
-    "riddle-transfer",
-    "vexon",
-    "riddle-school-4",
-    "super-mario-bros-3",
-    "super-mario-64",
-    "pokemon-leaf-green",
-    "papas-freezeria",
-    "pokemon-emerald",
-    "super-mario-bros-2",
-    "riddle-transfer-2",
-    "super-mario-world-two",
-    "papas-burgeria",
-    "run-3",
-    "pokemon-sapphire",
-    "strykon",
-    "pokemon-white",
-}
+# Broken / unpublished — read from window.MM_HIDDEN in wg-featured.js
+HIDDEN_GAME_SLUGS = set(parse_hidden_ids())
 EXCLUDE_PATTERNS = [
     re.compile(r"null.*\.html$", re.I),
     re.compile(r"^game/monkey-mart-2/null", re.I),
